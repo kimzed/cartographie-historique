@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartographie historique · Cédric Baron</title>
+<style>
+  :root { --ink: #1d1d1b; --muted: #6b6b66; --rule: #dcdad3; --accent: #8c2f1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbfaf7; color: var(--ink);
+         font: 17px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 28px; margin-bottom: 8px; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 6px; font-weight: normal; }
+  .who { color: var(--muted); margin: 0 0 18px; font-size: 1rem; }
+  .who a { color: var(--muted); }
+  header p { margin: 0; max-width: 62ch; }
+  article { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 1.45rem; font-weight: normal; margin: 0 0 4px; }
+  .date { color: var(--accent); font-size: 0.95rem; margin: 0 0 18px; letter-spacing: 0.02em; }
+  figure { margin: 0 0 18px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #fff; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  article p { margin: 0 0 12px; max-width: 68ch; }
+  .src { color: var(--muted); font-size: 0.88rem; }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 0.88rem; padding-top: 28px; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Cartographie historique</h1>
+  <p class="who">Cédric Baron · ingénieur données et géomaticien, Marseille · <a href="https://github.com/kimzed">github.com/kimzed</a></p>
+  <p>Trois cartes de la France du XVIII<sup>e</sup>&nbsp;siècle, réalisées en Python (matplotlib) pendant le #30DayMapChallenge de novembre 2026, à partir de cartes anciennes et de données de la recherche.</p>
+</header>
+
+<article>
+  <h2>Le prix du sel en France en 1788</h2>
+  <p class="date">La gabelle</p>
+  <div class="pair">
+    <figure>
+      <a href="img/gabelle-1788.jpg"><img src="img/gabelle-1788.jpg" alt="Carte de France du prix du sel en 1788 par zone de gabelle, de moins de 3 livres le quintal en Bretagne à 60 livres autour de Paris"></a>
+      <figcaption>Ma carte</figcaption>
+    </figure>
+    <figure>
+      <a href="img/carte-des-gabelles-1788-source.jpg"><img src="img/carte-des-gabelles-1788-source.jpg" alt="La Carte des gabelles de 1788, conservée à la BnF"></a>
+      <figcaption>La source : « Carte des gabelles », 1788</figcaption>
+    </figure>
+  </div>
+  <p>J'ai géoréférencé la « Carte des gabelles » de 1788, retracé ses 60 zones et donné un prix à chacune (le milieu de la fourchette quand la légende en donne une). Le même sel coûtait environ 40 fois plus cher à Paris qu'en Bretagne.</p>
+  <p class="src">Sources : « Carte des gabelles », 1788, BnF / Gallica ; Natural Earth.</p>
+</article>
+
+<article>
+  <h2>La Grande Peur</h2>
+  <p class="date">20 juillet – 6 août 1789</p>
+  <figure>
+    <a href="img/grande-peur-1789.jpg"><img src="img/grande-peur-1789.jpg" alt="Carte du jour d'arrivée de la Grande Peur en France, du 20 juillet au 6 août 1789"></a>
+  </figure>
+  <p>La rumeur que des « brigands » arrivent traverse la France de village en village en 18 jours. J'ai interpolé le jour d'arrivée de la peur entre les 497 lieux datés du réseau publié par Zapperi et ses coauteurs, tiré du livre de Georges Lefebvre. Les zones blanches ne portent pas de trace dans ce réseau, ce qui n'est pas une preuve d'absence.</p>
+  <p class="src">Sources : Zapperi et al., <i>Nature</i>, 2025 (CC BY 4.0), d'après G. Lefebvre, <i>La Grande Peur de 1789</i> (1932) ; contour de la France en 1790.</p>
+</article>
+
+<article>
+  <h2>Les forêts de Cassini et celles d'aujourd'hui</h2>
+  <p class="date">Carte de Cassini, levée de 1756 à 1789 · zoom sur les Landes</p>
+  <figure>
+    <a href="img/forets-cassini-landes.jpg"><img src="img/forets-cassini-landes.jpg" alt="Les Landes : en haut la carte de Cassini avec ses forêts numérisées, en bas ces forêts comparées à l'occupation du sol de 2018"></a>
+    <figcaption>Carte en anglais</figcaption>
+  </figure>
+  <p>Les forêts de la carte de Cassini, numérisées en 2012, comparées à l'occupation du sol actuelle. Sur le territoire français d'aujourd'hui, la forêt passe de 12,6&nbsp;% à 25,8&nbsp;%. Dans les Landes, la pinède est plantée sur la lande après une loi de 1857.</p>
+  <p class="src">Sources : carte de Cassini (BnF, Archives nationales et IGN, 2025) ; ses forêts par Vallauri, Grel, Granier et Dupouey (WWF/INRA, 2012) ; CORINE Land Cover 2018.</p>
+</article>
+
+<footer>Cliquer sur une carte pour l'ouvrir en grand.</footer>
+
+</main>
+</body>
+</html>
